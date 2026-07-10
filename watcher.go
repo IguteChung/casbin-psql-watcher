@@ -7,9 +7,16 @@ import (
 	"log"
 	"sync"
 
-	"github.com/casbin/casbin/v2"
-	"github.com/casbin/casbin/v2/model"
+	"github.com/casbin/casbin/v3"
+	"github.com/casbin/casbin/v3/model"
+	"github.com/casbin/casbin/v3/persist"
 	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// compile-time checks that Watcher satisfies the casbin watcher interfaces.
+var (
+	_ persist.WatcherEx        = (*Watcher)(nil)
+	_ persist.UpdatableWatcher = (*Watcher)(nil)
 )
 
 // Watcher implements casbin Watcher and WatcherEX to sync multiple casbin enforcer.
