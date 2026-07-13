@@ -16,7 +16,7 @@ import (
 	"fmt"
 
 	psqlwatcher "github.com/IguteChung/casbin-psql-watcher"
-	"github.com/casbin/casbin/v2"
+	"github.com/casbin/casbin/v3"
 )
 
 func main() {
